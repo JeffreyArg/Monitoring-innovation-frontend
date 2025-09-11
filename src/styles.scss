@@ -1,0 +1,11 @@
+:root {
+  --blue-1:#00249C; --blue-2:#40CEE4; --gray:#C5C5C5; --pink-1:#C6007E; --pink-2:#E280BE;
+}
+html, body { height: 100%; }
+body {
+  margin: 0;
+  font-family: 'Montserrat', system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+  color: #1a1a1a;
+  background: #fff;
+}
+a { color: var(--blue-1); text-decoration: none; }
