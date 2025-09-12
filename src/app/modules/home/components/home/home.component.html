@@ -1,1 +1,30 @@
-<p>component works!</p>
+<section class="hero">
+  <header class="header">
+    <img src="assets/header_icon.svg" alt="Header" class="header__logo" />
+  </header>
+
+  <div class="hero__inner">
+    <img class="hero__image" src="assets/home_icon.png" alt="Phone mockup" />
+    <div class="hero__titles">
+      <h1 class="hero__title">BIENVENIDO A</h1>
+      <h2 class="hero__subtitle">MONITORING INNOVATION</h2>
+    </div>
+
+    <nav class="hero__links">
+      <a href="https://monitoringinnovation.com/" target="_blank" rel="noopener">MONITORINGINNOVATION</a>
+      <a href="https://monitoring-innovation-backend-epvd.onrender.com/docs" target="_blank" rel="noopener">Documentación Back</a>
+      <a href="https://github.com/JeffreyArg/monitoring-innovation-frontend" target="_blank" rel="noopener">Link repo front</a>
+      <a href="https://github.com/JeffreyArg/Monitoring-innovation-backend" target="_blank" rel="noopener">Link repo back</a>
+    </nav>
+
+    <div #reveal class="swipe-reveal" role="button" aria-label="Abrir Vehicles" tabindex="0"
+         (click)="goIfOpen()" (keydown.enter)="openAndGo()"
+         (pointerdown)="onPointerDown($event)"
+         (pointermove)="onPointerMove($event)"
+         (pointerup)="onPointerUp()"
+         (pointercancel)="onPointerUp()">
+      <div class="swipe-reveal__content"></div>
+      <div class="swipe-reveal__handle" aria-hidden="true"></div>
+    </div>
+  </div>
+</section>

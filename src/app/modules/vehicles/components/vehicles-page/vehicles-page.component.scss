@@ -1,0 +1,32 @@
+.vehicles {
+  min-height: calc(100vh - 64px);
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  row-gap: 16px;
+  padding: 16px;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  padding-bottom: 8px;
+}
+
+.header__logo {
+  width: 48px;
+  height: auto;
+}
+
+.vehicles__grid {
+  display: grid;
+  grid-template-columns: 420px 1fr;
+  gap: 44px;
+  align-items: start;
+}
+
+.footer {
+  display: grid;
+  place-items: center;
+  padding-top: 8px;
+}

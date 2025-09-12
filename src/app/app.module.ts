@@ -3,6 +3,7 @@ import { BrowserModule } from '@angular/platform-browser';
 import { AppRoutingModule } from './app-routing.module';
 import { CoreModule } from './core.module';
 import { AppComponent } from './app.component';
+import { ConfirmationDialogModule } from './utils/confirmation-dialog/confirmation-dialog.module';
 import { HTTP_INTERCEPTORS, provideHttpClient, withInterceptorsFromDi } from '@angular/common/http';
 import { ErrorInterceptor } from './core/interceptors/error.interceptor';
 import { ApiPrefixInterceptor } from './core/interceptors/api-prefix.interceptor';
@@ -12,7 +13,8 @@ import { ApiPrefixInterceptor } from './core/interceptors/api-prefix.interceptor
   imports: [
     BrowserModule,
     AppRoutingModule,
-    CoreModule
+    CoreModule,
+    ConfirmationDialogModule
   ],
   providers: [
     provideHttpClient(withInterceptorsFromDi()),

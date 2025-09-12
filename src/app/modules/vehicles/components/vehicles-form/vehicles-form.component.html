@@ -1,0 +1,45 @@
+<aside class="panel">
+  <form [formGroup]="form" (ngSubmit)="onSubmit()" class="panel__form">
+
+    <label class="field">
+      <img [src]="form.get('brand_id')?.value ? 'assets/vehicle_color_icon.svg' : 'assets/vehicle_gray_icon.svg'"
+        alt="Vehículo" class="field__icon" />
+      <mat-form-field appearance="fill" class="field__mat">
+        <mat-select formControlName="brand_id" placeholder="Marca" panelClass="mi-select-panel">
+          <mat-option [value]="''" disabled>Marca</mat-option>
+          <mat-option *ngFor="let b of brands" [value]="b.id">{{ b.name }}</mat-option>
+        </mat-select>
+      </mat-form-field>
+    </label>
+
+    <label class="field">
+      <img [src]="form.get('locality_id')?.value ? 'assets/location_color_icon.svg' : 'assets/location_gray_icon.svg'"
+        alt="Ubicación" class="field__icon" />
+      <mat-form-field appearance="fill" class="field__mat">
+        <mat-select formControlName="locality_id" placeholder="Localidad" panelClass="mi-select-panel">
+          <mat-option [value]="''" disabled>Localidad</mat-option>
+          <mat-option *ngFor="let l of localities" [value]="l.id">{{ l.name }}</mat-option>
+        </mat-select>
+      </mat-form-field>
+    </label>
+
+    <label class="field">
+      <img [src]="form.get('applicant_name')?.value ? 'assets/person_color_icon.svg' : 'assets/person_gray_icon.svg'"
+        alt="Aspirante" class="field__icon" />
+      <mat-form-field appearance="fill" class="field__mat">
+        <input matInput formControlName="applicant_name" placeholder="Ingrese el nombre del aspirante" />
+      </mat-form-field>
+    </label>
+
+
+    <div class="panel__actions">
+      <button type="submit" class="icon-btn icon-btn--save" [disabled]="form.invalid" aria-label="Guardar">
+        <img src="assets/success_icon.svg" alt="Guardar" />
+      </button>
+      <button type="button" class="icon-btn icon-btn--cancel" (click)="onReset()" aria-label="Cancelar">
+        <img src="assets/cancel_icon.svg" alt="Cancelar" />
+      </button>
+    </div>
+
+  </form>
+</aside>
