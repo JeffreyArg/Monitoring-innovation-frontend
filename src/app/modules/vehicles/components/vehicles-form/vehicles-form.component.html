@@ -1,0 +1,68 @@
+<section class="vehicles">
+  <div class="vehicles__grid">
+    <aside class="panel">
+      <header class="panel__header">
+        <button class="panel__add" type="button" (click)="onNew()" aria-label="Nuevo registro">+</button>
+      </header>
+
+      <form [formGroup]="formVehicles" (ngSubmit)="onSubmit()" class="panel__form">
+        <label class="field">
+          <span class="field__icon" aria-hidden="true">🚗</span>
+          <select class="field__control" formControlName="brand_id">
+            <option value="">Marca</option>
+            <option *ngFor="let b of brands" [value]="b.id">{{ b.name }}</option>
+          </select>
+        </label>
+
+        <label class="field">
+          <span class="field__icon" aria-hidden="true">📍</span>
+          <select class="field__control" formControlName="locality_id">
+            <option value="">Localidad</option>
+            <option *ngFor="let l of localities" [value]="l.id">{{ l.name }}</option>
+          </select>
+        </label>
+
+        <label class="field">
+          <span class="field__icon" aria-hidden="true">👤</span>
+          <input class="field__control" type="text" placeholder="Aspirante" formControlName="applicant_name" />
+        </label>
+
+        <div class="panel__actions">
+          <button type="submit" class="btn btn--primary" [disabled]="formVehicles.invalid">Guardar</button>
+          <button type="button" class="btn" (click)="formVehicles.reset()">Limpiar</button>
+        </div>
+      </form>
+    </aside>
+
+    <section class="table-wrap">
+      <table class="mi-table" role="grid">
+        <thead>
+          <tr>
+            <th>Marca</th>
+            <th>Sucursal</th>
+            <th>Aspirante</th>
+            <th class="col-actions">Acciones</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let v of vehicles">
+            <td>{{ v.brand_name || getBrandName(v.brand_id) }}</td>
+            <td>{{ v.locality_name || getLocalityName(v.locality_id) }}</td>
+            <td>{{ v.applicant_name }}</td>
+            <td class="col-actions">
+              <button type="button" class="icon-btn" (click)="onEdit(v)">✏️</button>
+              <button type="button" class="icon-btn icon-btn--danger" (click)="onDelete(v)">🚫</button>
+            </td>
+          </tr>
+          <tr *ngIf="!vehicles?.length">
+            <td colspan="4" class="empty">Sin resultados</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+  </div>
+
+  <footer class="footer">
+    <img src="assets/Imagologotipo_motion.svg" alt="Motion" class="footer__logo" />
+  </footer>
+</section>

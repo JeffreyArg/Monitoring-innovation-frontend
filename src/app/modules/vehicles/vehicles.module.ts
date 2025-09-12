@@ -1,8 +1,8 @@
 import { NgModule } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { VehiclesRoutingModule } from './vehicles-routing.module';
-import { VehiclesFormComponent } from './components/vehicles-form/vehicles-form/vehicles-form.component';
-
+import { VehiclesFormComponent } from './components/vehicles-form/vehicles-form.component';
+import { ReactiveFormsModule } from '@angular/forms';
 
 @NgModule({
   declarations: [
@@ -10,6 +10,7 @@ import { VehiclesFormComponent } from './components/vehicles-form/vehicles-form/
   ],
   imports: [
     CommonModule,
+    ReactiveFormsModule,
     VehiclesRoutingModule
   ]
 })
