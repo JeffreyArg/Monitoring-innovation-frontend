@@ -1,9 +1,9 @@
 import { NgModule } from '@angular/core';
 import { RouterModule, Routes } from '@angular/router';
-import { VehiclesFormComponent } from './components/vehicles-form/vehicles-form.component';
+import { VehiclesPageComponent } from './components/vehicles-page/vehicles-page.component';
 
 const routes: Routes = [
-  { path: '', component: VehiclesFormComponent }
+  { path: '', component: VehiclesPageComponent }
 ];
 
 @NgModule({

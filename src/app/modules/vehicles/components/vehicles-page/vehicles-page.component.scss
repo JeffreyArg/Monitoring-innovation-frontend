@@ -1,0 +1,19 @@
+.vehicles {
+    min-height: 100vh;
+    display: grid;
+    grid-template-rows: 1fr auto;
+    padding: 16px;
+}
+
+.vehicles__grid {
+    display: grid;
+    grid-template-columns: minmax(480px, 420px) 1fr;
+    gap: 44px;
+    align-items: start;
+}
+
+.footer {
+    display: grid;
+    place-items: center;
+    padding-top: 24px;
+}

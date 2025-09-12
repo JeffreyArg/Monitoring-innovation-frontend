@@ -1,68 +1,45 @@
-<section class="vehicles">
-  <div class="vehicles__grid">
-    <aside class="panel">
-      <header class="panel__header">
-        <button class="panel__add" type="button" (click)="onNew()" aria-label="Nuevo registro">+</button>
-      </header>
+<aside class="panel">
+  <form [formGroup]="form" (ngSubmit)="onSubmit()" class="panel__form">
 
-      <form [formGroup]="formVehicles" (ngSubmit)="onSubmit()" class="panel__form">
-        <label class="field">
-          <span class="field__icon" aria-hidden="true">🚗</span>
-          <select class="field__control" formControlName="brand_id">
-            <option value="">Marca</option>
-            <option *ngFor="let b of brands" [value]="b.id">{{ b.name }}</option>
-          </select>
-        </label>
+    <label class="field">
+      <img [src]="form.get('brand_id')?.value ? 'assets/vehicle_color_icon.svg' : 'assets/vehicle_gray_icon.svg'"
+        alt="Vehículo" class="field__icon" />
+      <mat-form-field appearance="fill" class="field__mat">
+        <mat-select formControlName="brand_id" placeholder="Marca" panelClass="mi-select-panel">
+          <mat-option [value]="''" disabled>Marca</mat-option>
+          <mat-option *ngFor="let b of brands" [value]="b.id">{{ b.name }}</mat-option>
+        </mat-select>
+      </mat-form-field>
+    </label>
 
-        <label class="field">
-          <span class="field__icon" aria-hidden="true">📍</span>
-          <select class="field__control" formControlName="locality_id">
-            <option value="">Localidad</option>
-            <option *ngFor="let l of localities" [value]="l.id">{{ l.name }}</option>
-          </select>
-        </label>
+    <label class="field">
+      <img [src]="form.get('locality_id')?.value ? 'assets/location_color_icon.svg' : 'assets/location_gray_icon.svg'"
+        alt="Ubicación" class="field__icon" />
+      <mat-form-field appearance="fill" class="field__mat">
+        <mat-select formControlName="locality_id" placeholder="Localidad" panelClass="mi-select-panel">
+          <mat-option [value]="''" disabled>Localidad</mat-option>
+          <mat-option *ngFor="let l of localities" [value]="l.id">{{ l.name }}</mat-option>
+        </mat-select>
+      </mat-form-field>
+    </label>
 
-        <label class="field">
-          <span class="field__icon" aria-hidden="true">👤</span>
-          <input class="field__control" type="text" placeholder="Aspirante" formControlName="applicant_name" />
-        </label>
+    <label class="field">
+      <img [src]="form.get('applicant_name')?.value ? 'assets/person_color_icon.svg' : 'assets/person_gray_icon.svg'"
+        alt="Aspirante" class="field__icon" />
+      <mat-form-field appearance="fill" class="field__mat">
+        <input matInput formControlName="applicant_name" placeholder="Ingrese el nombre del aspirante" />
+      </mat-form-field>
+    </label>
 
-        <div class="panel__actions">
-          <button type="submit" class="btn btn--primary" [disabled]="formVehicles.invalid">Guardar</button>
-          <button type="button" class="btn" (click)="formVehicles.reset()">Limpiar</button>
-        </div>
-      </form>
-    </aside>
 
-    <section class="table-wrap">
-      <table class="mi-table" role="grid">
-        <thead>
-          <tr>
-            <th>Marca</th>
-            <th>Sucursal</th>
-            <th>Aspirante</th>
-            <th class="col-actions">Acciones</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr *ngFor="let v of vehicles">
-            <td>{{ v.brand_name || getBrandName(v.brand_id) }}</td>
-            <td>{{ v.locality_name || getLocalityName(v.locality_id) }}</td>
-            <td>{{ v.applicant_name }}</td>
-            <td class="col-actions">
-              <button type="button" class="icon-btn" (click)="onEdit(v)">✏️</button>
-              <button type="button" class="icon-btn icon-btn--danger" (click)="onDelete(v)">🚫</button>
-            </td>
-          </tr>
-          <tr *ngIf="!vehicles?.length">
-            <td colspan="4" class="empty">Sin resultados</td>
-          </tr>
-        </tbody>
-      </table>
-    </section>
-  </div>
+    <div class="panel__actions">
+      <button type="submit" class="icon-btn icon-btn--save" [disabled]="form.invalid" aria-label="Guardar">
+        <img src="assets/success_icon.svg" alt="Guardar" />
+      </button>
+      <button type="button" class="icon-btn icon-btn--cancel" (click)="onReset()" aria-label="Cancelar">
+        <img src="assets/cancel_icon.svg" alt="Cancelar" />
+      </button>
+    </div>
 
-  <footer class="footer">
-    <img src="assets/Imagologotipo_motion.svg" alt="Motion" class="footer__logo" />
-  </footer>
-</section>
+  </form>
+</aside>

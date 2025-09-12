@@ -1,0 +1,23 @@
+<section class="vehicles">
+  <div class="vehicles__grid">
+    <app-vehicles-form
+      [brands]="brands"
+      [localities]="localities"
+      [editing]="editing"
+      (submitForm)="handleSubmit($event)"
+      (resetForm)="handleReset()">
+    </app-vehicles-form>
+
+    <app-vehicles-table
+      [vehicles]="vehicles"
+      [brandMap]="brandMap"
+      [localityMap]="localityMap"
+      (edit)="handleEdit($event)"
+      (remove)="handleDelete($event)">
+    </app-vehicles-table>
+  </div>
+
+  <footer class="footer">
+    <img src="assets/footer_icon.svg" alt="Motion" class="footer__logo" />
+  </footer>
+</section>

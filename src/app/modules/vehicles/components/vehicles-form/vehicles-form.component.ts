@@ -1,8 +1,5 @@
-import { Component, OnInit } from '@angular/core';
-import { FormBuilder, Validators, FormGroup } from '@angular/forms';
-import { BrandsService } from '../../../../core/services/brands.service';
-import { LocalitiesService } from '../../../../core/services/localities.service';
-import { VehiclesService } from '../../../../core/services/vehicles.service';
+import { Component, EventEmitter, Input, OnChanges, Output, SimpleChanges } from '@angular/core';
+import { FormBuilder, FormGroup, Validators, AbstractControl } from '@angular/forms';
 
 @Component({
   selector: 'app-vehicles-form',
@@ -10,63 +7,65 @@ import { VehiclesService } from '../../../../core/services/vehicles.service';
   templateUrl: './vehicles-form.component.html',
   styleUrls: ['./vehicles-form.component.scss'],
 })
-export class VehiclesFormComponent implements OnInit {
-  formVehicles!: FormGroup;
+export class VehiclesFormComponent implements OnChanges {
+  @Input() brands: Array<{id:number; name:string}> = [];
+  @Input() localities: Array<{id:number; name:string}> = [];
+  @Input() editing: any | null = null;
 
-  brands: Array<{ id:number; name:string }> = [];
-  localities: Array<{ id:number; name:string }> = [];
-  vehicles: Array<any> = [];
+  @Output() submitForm = new EventEmitter<{brand_id:number; locality_id:number; applicant_name:string}>();
+  @Output() resetForm  = new EventEmitter<void>();
 
-  constructor(
-    private fb: FormBuilder,
-    private brandsSvc: BrandsService,
-    private localitiesSvc: LocalitiesService,
-    private vehiclesSvc: VehiclesService
-  ) {
-    // <- ahora sí el fb ya está inyectado
-    this.formVehicles = this.fb.group({
+  form: FormGroup;
+
+  constructor(private fb: FormBuilder) {
+    this.form = this.fb.group({
       brand_id: ['', Validators.required],
       locality_id: ['', Validators.required],
       applicant_name: ['', [Validators.required, Validators.minLength(2)]],
     });
   }
 
-  ngOnInit(): void {
-    this.brandsSvc.list({ size:100 }).subscribe(r => this.brands = r.items ?? r);
-    this.localitiesSvc.list({ size:100 }).subscribe(r => this.localities = r.items ?? r);
-    this.refreshTable();
+  ngOnChanges(changes: SimpleChanges): void {
+    if (changes['editing']) {
+      if (this.editing) {
+        this.form.patchValue({
+          brand_id: this.editing.brand_id,
+          locality_id: this.editing.locality_id,
+          applicant_name: this.editing.applicant_name,
+        });
+      } else {
+        this.form.reset();
+      }
+    }
   }
 
-  refreshTable(): void {
-    this.vehiclesSvc.list({ page:1, size:10 }).subscribe(r => {
-      this.vehicles = r.items ?? r;
-    });
+  ctrl(name: 'brand_id'|'locality_id'|'applicant_name'): AbstractControl {
+    return this.form.get(name)!;
   }
 
-  onNew(): void {
-    this.formVehicles.reset();
+  hasValue(name: 'brand_id'|'locality_id'|'applicant_name'): boolean {
+    const v = this.ctrl(name).value;
+    return v !== null && v !== undefined && v !== '';
   }
 
-  onSubmit(): void {
-    if (this.formVehicles.invalid) return;
-    this.vehiclesSvc.create(this.formVehicles.value).subscribe(() => {
-      this.formVehicles.reset();
-      this.refreshTable();
-    });
+  isValid(name: 'brand_id'|'locality_id'|'applicant_name'): boolean {
+    const c = this.ctrl(name);
+    return c.valid && (c.dirty || c.touched);
   }
 
-  onEdit(v: any): void {
-    this.formVehicles.patchValue({
-      brand_id: v.brand_id,
-      locality_id: v.locality_id,
-      applicant_name: v.applicant_name
-    });
+  getIcon(name: 'brand_id'|'locality_id'|'applicant_name', gray: string, color: string): string {
+    return this.hasValue(name) ? color : gray;
   }
 
-  onDelete(v:any): void {
-    this.vehiclesSvc.remove(v.id).subscribe(() => this.refreshTable());
+  onSubmit() {
+    if (this.form.invalid) return;
+    this.submitForm.emit(this.form.value);
   }
 
-  getBrandName(id:number){ return this.brands.find(b => b.id === id)?.name ?? '—'; }
-  getLocalityName(id:number){ return this.localities.find(l => l.id === id)?.name ?? '—'; }
+  onReset() {
+    this.form.reset();
+    this.form.markAsPristine();
+    this.form.markAsUntouched();
+    this.resetForm.emit();
+  }
 }

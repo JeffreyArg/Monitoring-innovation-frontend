@@ -1,0 +1,30 @@
+<section class="table-wrap">
+  <table class="mi-table" role="grid">
+    <thead>
+      <tr>
+        <th>Marca</th>
+        <th>Sucursal</th>
+        <th>Aspirante</th>
+        <th class="col-actions">Acciones</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let v of vehicles; trackBy: trackById">
+        <td>{{ v.brand_name || brandMap[v.brand_id] || v.brand_id }}</td>
+        <td>{{ v.locality_name || localityMap[v.locality_id] || v.locality_id }}</td>
+        <td>{{ v.applicant_name }}</td>
+        <td class="col-actions">
+          <button type="button" class="icon-btn" (click)="edit.emit(v)" aria-label="Editar">
+            <img src="assets/edit_icon.svg" alt="Editar" />
+          </button>
+          <button type="button" class="icon-btn icon-btn--danger" (click)="remove.emit(v)" aria-label="Eliminar">
+            <img src="assets/delete_icon.svg" alt="Eliminar" />
+          </button>
+        </td>
+      </tr>
+      <tr *ngIf="!vehicles?.length">
+        <td colspan="4" class="empty">Sin resultados</td>
+      </tr>
+    </tbody>
+  </table>
+</section>
