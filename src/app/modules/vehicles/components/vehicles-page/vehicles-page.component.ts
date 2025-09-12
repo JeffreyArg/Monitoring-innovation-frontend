@@ -1,4 +1,6 @@
 import { Component, OnInit } from '@angular/core';
+import { MatDialog } from '@angular/material/dialog';
+import { ConfirmationDialogComponent } from '../../../../utils/confirmation-dialog/confirmation-dialog.component';
 import { BrandsService } from '../../../../core/services/brands.service';
 import { LocalitiesService } from '../../../../core/services/localities.service';
 import { VehiclesService } from '../../../../core/services/vehicles.service';
@@ -24,6 +26,7 @@ export class VehiclesPageComponent implements OnInit {
     private brandsSvc: BrandsService,
     private localitiesSvc: LocalitiesService,
     private vehiclesSvc: VehiclesService,
+    private dialog: MatDialog
   ) { }
 
   ngOnInit(): void {
@@ -59,20 +62,26 @@ export class VehiclesPageComponent implements OnInit {
   handleEdit(v: any) { this.editing = v; }
 
   handleDelete(v: any) {
-    this.deletingIds = new Set(this.deletingIds);
-    this.deletingIds.add(v.id);
-    this.vehiclesSvc.remove(v.id).subscribe({
-      next: () => {
-        const nextSet = new Set(this.deletingIds);
-        nextSet.delete(v.id);
-        this.deletingIds = nextSet;
-
-        this.refreshTable();
-      },
-      error: () => {
-        const nextSet = new Set(this.deletingIds);
-        nextSet.delete(v.id);
-        this.deletingIds = nextSet;
+    const dialogRef = this.dialog.open(ConfirmationDialogComponent, {
+      data: { message: `¿Estás seguro de que deseas eliminar este vehículo?` },
+    });
+    dialogRef.afterClosed().subscribe(result => {
+      if (result) {
+        this.deletingIds = new Set(this.deletingIds);
+        this.deletingIds.add(v.id);
+        this.vehiclesSvc.remove(v.id).subscribe({
+          next: () => {
+            const nextSet = new Set(this.deletingIds);
+            nextSet.delete(v.id);
+            this.deletingIds = nextSet;
+            this.refreshTable();
+          },
+          error: () => {
+            const nextSet = new Set(this.deletingIds);
+            nextSet.delete(v.id);
+            this.deletingIds = nextSet;
+          }
+        });
       }
     });
   }

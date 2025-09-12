@@ -1,4 +1,3 @@
-// app/core/services/vehicles.service.ts
 import { Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
 import { ApiService } from './http/api.service';
