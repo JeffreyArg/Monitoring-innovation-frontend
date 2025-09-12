@@ -1,3 +1,19 @@
+.header {
+  position: absolute;
+  top: 16px;
+  left: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  cursor: pointer;
+  z-index: 20;
+}
+
+.header__logo {
+  width: 48px;
+  height: auto;
+}
+
 .hero {
   min-height: calc(100dvh - 32px);
   display: grid;
@@ -66,19 +82,19 @@
 }
 
 .swipe-reveal{
-  --handle-w: 100px;                        /* lo visible al inicio */
+  --handle-w: 100px;
   position: fixed;
   top: 0;
   right: 0;
   height: 100dvh;
-  width: 100vw;                             /* ocupa todo el ancho */
-  transform: translateX(calc(100vw - var(--handle-w))); /* sólo el handle visible */
+  width: 100vw;
+  transform: translateX(calc(100vw - var(--handle-w)));
   transition: transform 280ms cubic-bezier(.2,.7,.2,1);
   z-index: 10;
   display: grid;
   grid-template-columns: 1fr var(--handle-w);
   user-select: none;
-  touch-action: none;                       /* IMPORTANTE en touch */
+  touch-action: none;
 }
 
 

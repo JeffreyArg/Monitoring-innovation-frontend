@@ -4,6 +4,7 @@ import { ConfirmationDialogComponent } from '../../../../utils/confirmation-dial
 import { BrandsService } from '../../../../core/services/brands.service';
 import { LocalitiesService } from '../../../../core/services/localities.service';
 import { VehiclesService } from '../../../../core/services/vehicles.service';
+import { Router } from '@angular/router';
 
 @Component({
   selector: 'app-vehicles-page',
@@ -23,6 +24,7 @@ export class VehiclesPageComponent implements OnInit {
   deletingIds = new Set<number>();
 
   constructor(
+    private router: Router,
     private brandsSvc: BrandsService,
     private localitiesSvc: LocalitiesService,
     private vehiclesSvc: VehiclesService,
@@ -39,6 +41,10 @@ export class VehiclesPageComponent implements OnInit {
       this.localityMap = Object.fromEntries(this.localities.map(l => [l.id, l.name]));
     });
     this.refreshTable();
+  }
+
+  goHome() {
+    this.router.navigate(['/home']);
   }
 
   refreshTable(): void {

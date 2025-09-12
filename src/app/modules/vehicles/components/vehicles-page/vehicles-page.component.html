@@ -1,20 +1,15 @@
 <section class="vehicles">
+  <header class="header" (click)="goHome()">
+    <img src="assets/header_icon.svg" alt="Header" class="header__logo" />
+  </header>
+
   <div class="vehicles__grid">
-    <app-vehicles-form
-      [brands]="brands"
-      [localities]="localities"
-      [editing]="editing"
-      (submitForm)="handleSubmit($event)"
-      (resetForm)="handleReset()">
+    <app-vehicles-form [brands]="brands" [localities]="localities" [editing]="editing"
+      (submitForm)="handleSubmit($event)" (resetForm)="handleReset()">
     </app-vehicles-form>
 
-    <app-vehicles-table
-      [vehicles]="vehicles"
-      [brandMap]="brandMap"
-      [localityMap]="localityMap"
-      [deletingIds]="deletingIds"
-      (edit)="handleEdit($event)"
-      (remove)="handleDelete($event)">
+    <app-vehicles-table [vehicles]="vehicles" [brandMap]="brandMap" [localityMap]="localityMap"
+      [deletingIds]="deletingIds" (edit)="handleEdit($event)" (remove)="handleDelete($event)">
     </app-vehicles-table>
   </div>
 
