@@ -1,4 +1,3 @@
-// vehicles-page.component.ts
 import { Component, OnInit } from '@angular/core';
 import { BrandsService } from '../../../../core/services/brands.service';
 import { LocalitiesService } from '../../../../core/services/localities.service';
@@ -19,18 +18,20 @@ export class VehiclesPageComponent implements OnInit {
   brandMap: Record<number, string> = {};
   localityMap: Record<number, string> = {};
 
+  deletingIds = new Set<number>();
+
   constructor(
     private brandsSvc: BrandsService,
     private localitiesSvc: LocalitiesService,
     private vehiclesSvc: VehiclesService,
-  ) {}
+  ) { }
 
   ngOnInit(): void {
-    this.brandsSvc.list({ size:100 }).subscribe(r => {
+    this.brandsSvc.list({ size: 100 }).subscribe(r => {
       this.brands = r.items ?? r;
       this.brandMap = Object.fromEntries(this.brands.map(b => [b.id, b.name]));
     });
-    this.localitiesSvc.list({ size:100 }).subscribe(r => {
+    this.localitiesSvc.list({ size: 100 }).subscribe(r => {
       this.localities = r.items ?? r;
       this.localityMap = Object.fromEntries(this.localities.map(l => [l.id, l.name]));
     });
@@ -38,12 +39,12 @@ export class VehiclesPageComponent implements OnInit {
   }
 
   refreshTable(): void {
-    this.vehiclesSvc.list({ page:1, size:10 }).subscribe(r => {
+    this.vehiclesSvc.list({ page: 1, size: 10 }).subscribe(r => {
       this.vehicles = r.items ?? r;
     });
   }
 
-  handleSubmit(payload: { brand_id:number; locality_id:number; applicant_name:string }) {
+  handleSubmit(payload: { brand_id: number; locality_id: number; applicant_name: string }) {
     const op$ = this.editing
       ? this.vehiclesSvc.update(this.editing.id, payload)
       : this.vehiclesSvc.create(payload);
@@ -54,7 +55,25 @@ export class VehiclesPageComponent implements OnInit {
     });
   }
 
-  handleReset(){ this.editing = null; }
-  handleEdit(v:any){ this.editing = v; }
-  handleDelete(v:any){ this.vehiclesSvc.remove(v.id).subscribe(() => this.refreshTable()); }
+  handleReset() { this.editing = null; }
+  handleEdit(v: any) { this.editing = v; }
+
+  handleDelete(v: any) {
+    this.deletingIds = new Set(this.deletingIds);
+    this.deletingIds.add(v.id);
+    this.vehiclesSvc.remove(v.id).subscribe({
+      next: () => {
+        const nextSet = new Set(this.deletingIds);
+        nextSet.delete(v.id);
+        this.deletingIds = nextSet;
+
+        this.refreshTable();
+      },
+      error: () => {
+        const nextSet = new Set(this.deletingIds);
+        nextSet.delete(v.id);
+        this.deletingIds = nextSet;
+      }
+    });
+  }
 }
